@@ -1,0 +1,17 @@
+{
+  "name": "pure-fitness",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite gymm",
+    "build": "vite build gymm",
+    "preview": "vite preview gymm"
+  },
+  "devDependencies": {
+    "vite": "^5.4.1"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.99.0"
+  }
+}

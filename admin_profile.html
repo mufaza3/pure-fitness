@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Profile | Pure Fitness</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Ionicons for dashboard icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body class="dashboard-body">
+    <div class="dashboard-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-profile">
+                <div class="profile-pic-container">
+                    <img src="https://ui-avatars.com/api/?name=A+D&background=ffffff&color=1a1a5e" alt="Profile"
+                        class="profile-pic">
+                </div>
+                <h3 class="admin-name">Administrator Name</h3>
+                <p class="admin-email">juan.delacruz@gmail.com</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li onclick="window.location.href='dashboard.html'"><ion-icon
+                            name="grid-outline"></ion-icon> <span>Dashboard</span></li>
+                    <li class="active" onclick="window.location.href='admin_profile.html'"><ion-icon name="person-outline"></ion-icon> <span>Admin Profile</span></li>
+                    <li onclick="window.location.href='member_registration.html'"><ion-icon
+                            name="create-outline"></ion-icon> <span>Registration</span></li>
+                    <li onclick="window.location.href='plans.html'"><ion-icon name="list-outline"></ion-icon>
+                        <span>Plan</span></li>
+                    <li onclick="window.location.href='payment.html'"><ion-icon name="card-outline"></ion-icon> <span>Payment</span></li>
+                    <li onclick="window.location.href='inventory.html'"><ion-icon name="cube-outline"></ion-icon> <span>Inventory</span></li>
+                    <li onclick="window.location.href='view_members.html'"><ion-icon name="people-outline"></ion-icon> <span>View Members</span></li>
+                    <li onclick="window.location.href='coaches.html'"><ion-icon name="barbell-outline"></ion-icon> <span>Coaches</span></li>
+                    <li onclick="window.location.href='report.html'"><ion-icon name="document-text-outline"></ion-icon> <span>Report</span></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="logout-btn"><ion-icon name="log-out-outline"></ion-icon>
+                    <span>Logout</span></a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content-dashboard">
+            <header class="dashboard-header">
+                <div class="menu-toggle">
+                    <ion-icon name="menu-outline"></ion-icon>
+                </div>
+                <div class="header-logo">
+                    <img src="logo_pure.png" alt="Pure Fitness" class="nav-brand-logo">
+                    <span class="brand-name">PURE <span class="accent">FITNESS</span></span>
+                </div>
+                <div class="header-actions">
+                    <button id="ai-insights-btn" class="ai-btn">
+                        <ion-icon name="sparkles"></ion-icon>
+                        <span>AI Assistant</span>
+                    </button>
+                    <div class="notif-bell" id="bell-trigger">
+                        <ion-icon name="notifications"></ion-icon>
+                        <span class="notif-dot"></span>
+                    </div>
+                </div>
+
+                <!-- Notification Dropdown Panel -->
+                <div id="notif-panel" class="notif-panel">
+                    <div class="notif-header">
+                        <h4>Notifications</h4>
+                        <span id="clear-notifs">Clear All</span>
+                    </div>
+                    <div class="notif-list" id="notif-list">
+                        <!-- Notifications will be injected here -->
+                        <div class="notif-empty">No new notifications</div>
+                    </div>
+                </div>
+
+                <!-- AI Assistant Floating Panel -->
+                <div id="ai-assistant-panel" class="ai-panel">
+                    <div class="ai-panel-header">
+                        <div class="ai-title">
+                            <ion-icon name="robot-outline"></ion-icon>
+                            <span>Pure Fitness AI</span>
+                        </div>
+                        <button id="close-ai-panel"><ion-icon name="close-outline"></ion-icon></button>
+                    </div>
+                    <div class="ai-panel-content">
+                        <div class="ai-status">
+                            <div class="pulse-ring"></div>
+                            <span>Analyzing Page...</span>
+                        </div>
+                        <p id="ai-summary-text">Haye! Waxaan kuu diyaarinayaa warbixinta qaybtan aad ku jirto.</p>
+                        <div class="ai-voice-controls">
+                            <button id="ai-speak-btn"><ion-icon name="volume-high-outline"></ion-icon> Read Aloud</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="admin-profile-container">
+                <h1 class="pos-title">Admin Information</h1>
+                
+                <div class="admin-profile-grid">
+                    <!-- Left Column -->
+                    <div class="admin-left-col">
+                        <div class="card profile-info-card">
+                            <div class="profile-avatar-large">
+                                <ion-icon name="person-circle-outline"></ion-icon>
+                            </div>
+                            <button class="update-profile-btn"><ion-icon name="create-outline"></ion-icon> Update Profile</button>
+                            
+                            <div class="profile-details-list">
+                                <div class="profile-detail-row">
+                                    <span class="detail-label">Username</span>
+                                    <span class="detail-value" id="display-username">Loading...</span>
+                                </div>
+                                <div class="profile-detail-row">
+                                    <span class="detail-label">Contact no.</span>
+                                    <span class="detail-value" id="display-contact">Loading...</span>
+                                </div>
+                                <div class="profile-detail-row-col">
+                                    <span class="detail-label email-label">Email Address:</span>
+                                    <span class="detail-value email-val" id="display-email">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="register-admin-btn" id="register-admin-account-btn">Register New Admin Account</button>
+                    </div>
+            
+                    <!-- Right Column -->
+                    <div class="admin-right-col">
+                        <div class="card admin-form-card">
+                            <form id="update-info-form">
+                                <div class="input-group payment-input">
+                                    <label>Username</label>
+                                    <input type="text" id="admin-username" class="pos-input" value="">
+                                </div>
+                                <div class="input-group payment-input">
+                                    <label>Contact No.</label>
+                                    <input type="text" id="admin-contact" class="pos-input" value="">
+                                </div>
+                                <div class="input-group payment-input">
+                                    <label>Email Address (Sign-in Email)</label>
+                                    <input type="email" id="admin-email" class="pos-input" value="" readonly>
+                                </div>
+                                <div class="pos-form-actions admin-actions">
+                                    <button type="submit" class="pos-save-btn">Save</button>
+                                    <button type="button" class="pos-cancel-btn" id="cancel-info-btn">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+            
+                        <div class="card admin-form-card">
+                            <h3 class="password-heading">Password</h3>
+                            <form id="update-password-form">
+                                <div class="input-group payment-input">
+                                    <label>New Password</label>
+                                    <input type="password" id="admin-new-password" class="pos-input" required>
+                                </div>
+                                <div class="input-group payment-input">
+                                    <label>Re-type Password</label>
+                                    <input type="password" id="admin-confirm-password" class="pos-input" required>
+                                </div>
+                                <div class="pos-form-actions admin-actions">
+                                    <button type="submit" class="pos-save-btn">Change</button>
+                                    <button type="button" class="pos-cancel-btn" id="clear-pass-btn">Clear</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>

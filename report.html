@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report | Pure Fitness</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <!-- Ionicons for dashboard icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body class="dashboard-body">
+    <div class="dashboard-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-profile">
+                <div class="profile-pic-container">
+                    <img src="https://ui-avatars.com/api/?name=A+D&background=ffffff&color=1a1a5e" alt="Profile"
+                        class="profile-pic">
+                </div>
+                <h3 class="admin-name">Administrator Name</h3>
+                <p class="admin-email">juan.delacruz@gmail.com</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li onclick="window.location.href='dashboard.html'"><ion-icon
+                            name="grid-outline"></ion-icon> <span>Dashboard</span></li>
+                    <li onclick="window.location.href='admin_profile.html'"><ion-icon name="person-outline"></ion-icon> <span>Admin Profile</span></li>
+                    <li onclick="window.location.href='member_registration.html'"><ion-icon
+                            name="create-outline"></ion-icon> <span>Registration</span></li>
+                    <li onclick="window.location.href='plans.html'"><ion-icon name="list-outline"></ion-icon>
+                        <span>Plan</span></li>
+                    <li onclick="window.location.href='payment.html'"><ion-icon name="card-outline"></ion-icon> <span>Payment</span></li>
+                    <li onclick="window.location.href='inventory.html'"><ion-icon name="cube-outline"></ion-icon> <span>Inventory</span></li>
+                    <li onclick="window.location.href='view_members.html'"><ion-icon name="people-outline"></ion-icon> <span>View Members</span></li>
+                    <li onclick="window.location.href='coaches.html'"><ion-icon name="barbell-outline"></ion-icon> <span>Coaches</span></li>
+                    <li class="active" onclick="window.location.href='report.html'"><ion-icon name="document-text-outline"></ion-icon> <span>Report</span></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="logout-btn"><ion-icon name="log-out-outline"></ion-icon>
+                    <span>Logout</span></a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content-dashboard">
+            <header class="dashboard-header">
+                <div class="menu-toggle">
+                    <ion-icon name="menu-outline"></ion-icon>
+                </div>
+                <div class="header-logo">
+                    <img src="logo_pure.png" alt="Pure Fitness" class="nav-brand-logo">
+                    <span class="brand-name">PURE <span class="accent">FITNESS</span></span>
+                </div>
+                <div class="header-actions">
+                    <button id="ai-insights-btn" class="ai-btn">
+                        <ion-icon name="sparkles"></ion-icon>
+                        <span>AI Assistant</span>
+                    </button>
+                    <div class="notif-bell" id="bell-trigger">
+                        <ion-icon name="notifications"></ion-icon>
+                        <span class="notif-dot"></span>
+                    </div>
+                </div>
+
+                <!-- Notification Dropdown Panel -->
+                <div id="notif-panel" class="notif-panel">
+                    <div class="notif-header">
+                        <h4>Notifications</h4>
+                        <span id="clear-notifs">Clear All</span>
+                    </div>
+                    <div class="notif-list" id="notif-list">
+                        <!-- Notifications will be injected here -->
+                        <div class="notif-empty">No new notifications</div>
+                    </div>
+                </div>
+
+                <!-- AI Assistant Floating Panel -->
+                <div id="ai-assistant-panel" class="ai-panel">
+                    <div class="ai-panel-header">
+                        <div class="ai-title">
+                            <ion-icon name="robot-outline"></ion-icon>
+                            <span>Pure Fitness AI</span>
+                        </div>
+                        <button id="close-ai-panel"><ion-icon name="close-outline"></ion-icon></button>
+                    </div>
+                    <div class="ai-panel-content">
+                        <div class="ai-status">
+                            <div class="pulse-ring"></div>
+                            <span>Analyzing Page...</span>
+                        </div>
+                        <p id="ai-summary-text">Haye! Waxaan kuu diyaarinayaa warbixinta qaybtan aad ku jirto.</p>
+                        <div class="ai-voice-controls">
+                            <button id="ai-speak-btn"><ion-icon name="volume-high-outline"></ion-icon> Read Aloud</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="report-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h1 class="pos-title" style="margin-bottom: 0;">Sales Report</h1>
+                    <button id="print-report-btn" class="pos-save-btn" style="width: auto; padding: 10px 20px; display: flex; align-items: center; gap: 8px;">
+                        <ion-icon name="print-outline"></ion-icon>
+                        Print Report
+                    </button>
+                </div>
+
+                <div class="card report-summary-card">
+                    <div class="report-date-filter">
+                        <div class="input-group">
+                            <label class="report-label">From Date</label>
+                            <div class="date-input-wrapper">
+                                <input type="date" id="report-from-date" class="report-date-input pos-input">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label class="report-label">To Date</label>
+                            <div class="date-input-wrapper">
+                                <input type="date" id="report-to-date" class="report-date-input pos-input">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label class="report-label">Total Revenue ($)</label>
+                            <div class="date-input-wrapper">
+                                <input type="text" id="report-total-amount" class="report-total-amount pos-input" readonly placeholder="0.00">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card report-history-card payment-history-card">
+                    <h2 class="report-history-title">Payment History</h2>
+                    
+                    <div class="equipments-controls report-controls">
+                        <div class="show-entities">
+                            <span>Show Entities</span>
+                            <div class="custom-select-wrapper report-select-wrapper">
+                                <select class="entities-select report-select" style="background:#8c91b1; color:white;">
+                                    <option value="10">10</option>
+                                    <option value="20">20</option>
+                                    <option value="50">50</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="search-equipment" style="position:relative;">
+                            <input type="text" class="equipment-search-input report-search-input" placeholder="Search" style="background:#8c91b1; color:white; border-radius:30px; padding-right:40px;">
+                            <ion-icon name="search-outline" style="position:absolute; right:15px; top:50%; transform:translateY(-50%); font-size:1.5rem; color:#1a1a5e;"></ion-icon>
+                        </div>
+                    </div>
+
+                    <div class="equipment-table-wrapper">
+                        <table class="equipment-table report-premium-table">
+                            <thead>
+                                <tr>
+                                    <th>Member Name</th>
+                                    <th>Member ID</th>
+                                    <th>Plan</th>
+                                    <th>Month</th>
+                                    <th>Date Paid</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="equipments-pagination" style="margin-top: 20px;">
+                        <button class="eq-page-btn" id="prev-btn">Previous</button>
+                        <button class="eq-page-btn" id="next-btn">Next</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>

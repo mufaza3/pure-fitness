@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYMM | Pure Fitness</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="splash-screen" class="splash-container">
+        <div class="splash-content">
+            <div class="splash-logo-box">
+                <div class="logo-glow"></div>
+                <h1 class="splash-logo-text">PURE</h1>
+                <p class="splash-tagline">FITNESS SYSTEM</p>
+            </div>
+            
+            <div class="splash-loader-wrap">
+                <div class="splash-progress">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="splash-status-text">
+                    <span class="status-dots">INITIALIZING</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (Login form shows after Splash) -->
+    <main id="main-content" class="hidden">
+        <header class="page-header">
+            <span class="page-title"></span>
+        </header>
+
+        <div class="login-container">
+            <div class="login-box">
+                <!-- Left Side: Form -->
+                <div class="login-form-side">
+                    <h2 class="form-heading">Sign-in</h2>
+                    <form id="login-form">
+                        <div class="input-group">
+                            <label for="email">Email*</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="password">Password*</label>
+                            <input type="password" id="password" required>
+                        </div>
+
+                        <div class="form-extras">
+                            <label class="remember-me">
+                                <input type="checkbox"> <span>Remember me</span>
+                            </label>
+                            <a href="forgot_password.html" class="forgot-link">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="login-btn">Login</button>
+
+                        <div style="margin-top: 1.5rem; text-align: center;">
+                            <a href="register.html" class="forgot-link">Don't have an account? Sign-up</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right Side: Logo -->
+                <div class="login-logo-side">
+                    <div class="pure-logo-container">
+                        <img src="logo_pure.png" alt="Pure Fitness Logo" class="login-brand-logo">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
